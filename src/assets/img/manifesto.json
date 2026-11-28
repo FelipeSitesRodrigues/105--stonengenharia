@@ -479,6 +479,206 @@
   "h": 853,
   "kb": 75
  },
+ "lp-linha-de-vida-960.avif": {
+  "w": 960,
+  "h": 640,
+  "kb": 20
+ },
+ "lp-linha-de-vida-960.webp": {
+  "w": 960,
+  "h": 640,
+  "kb": 34
+ },
+ "lp-linha-de-vida-1280.avif": {
+  "w": 1280,
+  "h": 853,
+  "kb": 30
+ },
+ "lp-linha-de-vida-1280.webp": {
+  "w": 1280,
+  "h": 853,
+  "kb": 50
+ },
+ "lp-linha-de-vida-1536.avif": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 38
+ },
+ "lp-linha-de-vida-1536.webp": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 63
+ },
+ "lp-linha-de-vida-celular-480.avif": {
+  "w": 480,
+  "h": 762,
+  "kb": 14
+ },
+ "lp-linha-de-vida-celular-480.webp": {
+  "w": 480,
+  "h": 762,
+  "kb": 24
+ },
+ "lp-linha-de-vida-celular-645.avif": {
+  "w": 645,
+  "h": 1024,
+  "kb": 21
+ },
+ "lp-linha-de-vida-celular-645.webp": {
+  "w": 645,
+  "h": 1024,
+  "kb": 36
+ },
+ "lp-inspecao-nr-13-960.avif": {
+  "w": 960,
+  "h": 640,
+  "kb": 34
+ },
+ "lp-inspecao-nr-13-960.webp": {
+  "w": 960,
+  "h": 640,
+  "kb": 53
+ },
+ "lp-inspecao-nr-13-1280.avif": {
+  "w": 1280,
+  "h": 853,
+  "kb": 51
+ },
+ "lp-inspecao-nr-13-1280.webp": {
+  "w": 1280,
+  "h": 853,
+  "kb": 79
+ },
+ "lp-inspecao-nr-13-1536.avif": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 66
+ },
+ "lp-inspecao-nr-13-1536.webp": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 102
+ },
+ "lp-inspecao-nr-13-celular-480.avif": {
+  "w": 480,
+  "h": 762,
+  "kb": 17
+ },
+ "lp-inspecao-nr-13-celular-480.webp": {
+  "w": 480,
+  "h": 762,
+  "kb": 26
+ },
+ "lp-inspecao-nr-13-celular-645.avif": {
+  "w": 645,
+  "h": 1024,
+  "kb": 25
+ },
+ "lp-inspecao-nr-13-celular-645.webp": {
+  "w": 645,
+  "h": 1024,
+  "kb": 38
+ },
+ "lp-teste-de-estanqueidade-960.avif": {
+  "w": 960,
+  "h": 640,
+  "kb": 30
+ },
+ "lp-teste-de-estanqueidade-960.webp": {
+  "w": 960,
+  "h": 640,
+  "kb": 48
+ },
+ "lp-teste-de-estanqueidade-1280.avif": {
+  "w": 1280,
+  "h": 853,
+  "kb": 46
+ },
+ "lp-teste-de-estanqueidade-1280.webp": {
+  "w": 1280,
+  "h": 853,
+  "kb": 71
+ },
+ "lp-teste-de-estanqueidade-1536.avif": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 59
+ },
+ "lp-teste-de-estanqueidade-1536.webp": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 92
+ },
+ "lp-teste-de-estanqueidade-celular-480.avif": {
+  "w": 480,
+  "h": 762,
+  "kb": 17
+ },
+ "lp-teste-de-estanqueidade-celular-480.webp": {
+  "w": 480,
+  "h": 762,
+  "kb": 26
+ },
+ "lp-teste-de-estanqueidade-celular-645.avif": {
+  "w": 645,
+  "h": 1024,
+  "kb": 25
+ },
+ "lp-teste-de-estanqueidade-celular-645.webp": {
+  "w": 645,
+  "h": 1024,
+  "kb": 38
+ },
+ "lp-pmoc-960.avif": {
+  "w": 960,
+  "h": 640,
+  "kb": 25
+ },
+ "lp-pmoc-960.webp": {
+  "w": 960,
+  "h": 640,
+  "kb": 41
+ },
+ "lp-pmoc-1280.avif": {
+  "w": 1280,
+  "h": 853,
+  "kb": 38
+ },
+ "lp-pmoc-1280.webp": {
+  "w": 1280,
+  "h": 853,
+  "kb": 58
+ },
+ "lp-pmoc-1536.avif": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 47
+ },
+ "lp-pmoc-1536.webp": {
+  "w": 1536,
+  "h": 1024,
+  "kb": 74
+ },
+ "lp-pmoc-celular-480.avif": {
+  "w": 480,
+  "h": 762,
+  "kb": 17
+ },
+ "lp-pmoc-celular-480.webp": {
+  "w": 480,
+  "h": 762,
+  "kb": 26
+ },
+ "lp-pmoc-celular-645.avif": {
+  "w": 645,
+  "h": 1024,
+  "kb": 26
+ },
+ "lp-pmoc-celular-645.webp": {
+  "w": 645,
+  "h": 1024,
+  "kb": 39
+ },
  "logo-claro-480.webp": {
   "w": 480,
   "h": 121,

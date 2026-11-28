@@ -1,0 +1,32 @@
+/* ---------------------------------------------------------------- topo das LPs de anúncio
+   Mesmo hero da home (01-hero.css), com a cena do serviço. As cenas têm o engenheiro em lugares
+   diferentes, então no computador a foto ocupa só a parte da direita e o texto fica no azul liso
+   da marca, com a foto fundindo no azul pela esquerda. No tablet e no celular segue o hero da
+   home, com a foto no fundo. Sem a abertura: quem chega do anúncio vê o conteúdo de cara.     */
+.js { --abre: .05s; }
+.js .hero--lp .hero__foto { animation-delay: 0s; }
+.hero--lp .hero__foto { object-position: var(--pos); }
+
+@media (min-width: 75em) {
+  .hero--lp .hero__midia { left: 42%; }
+  .hero--lp::before {
+    background:
+      linear-gradient(90deg, var(--azul) 0%, var(--azul) 42%, rgb(0 0 72 / .7) 46%, rgb(0 0 72 / .25) 54%, rgb(0 0 72 / 0) 62%),
+      linear-gradient(180deg, rgb(0 0 40 / .5) 0%, rgb(0 0 40 / 0) 20%, rgb(0 0 40 / 0) 58%, rgb(0 0 36 / .85) 100%);
+  }
+  .hero--lp .hero__titulo-linha { max-width: 10.4em; }
+  .hero--lp .hero__texto { max-width: 30em; }
+}
+
+/* celular: os títulos das LPs são mais longos que o da home e o subtítulo desce; a cena não tem
+   o chão escuro da foto da home, então o azul volta mais cedo pra segurar o texto. A parte em
+   cinza do título pode quebrar (o nowrap do 98-teste-fonte deixava "laudo," sozinho)          */
+@media (max-width: 47.99em) {
+  .hero--lp .hero__foto { object-position: 50% 100%; }
+  .hero--lp .hero__rotulo { white-space: normal; }
+  .hero--lp .hero__titulo em { white-space: normal; }
+  .hero--lp { grid-template-rows: auto auto 250PX auto auto auto; }
+  .hero--lp::before {
+    background: linear-gradient(180deg, rgb(0 0 40 / .78) 0, rgb(0 0 46 / .62) 250PX, rgb(0 0 46 / .08) 330PX, rgb(0 0 46 / .08) 420PX, rgb(0 0 46 / .82) 500PX, rgb(0 0 52 / .94) 620PX, var(--azul) 830PX);
+  }
+}

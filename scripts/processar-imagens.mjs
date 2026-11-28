@@ -8,7 +8,7 @@
  * Uso: node scripts/processar-imagens.mjs   (depois: node build.mjs)
  */
 import sharp from 'sharp'
-import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const IA = '../0105 - José My Eng/Recursos Site/ia'
@@ -75,6 +75,20 @@ for (const [nome, arq] of [['nr13', '03-servico-nr13'], ['linha-de-vida', '04-se
 
 // ---------------------------------------------------------------- sobre
 await variantes('sobre', `${IA}/10-sobre.png`, [640, 960, 1280])
+
+// ---------------------------------------------------------------- topo das LPs de anúncio (2026-11-28)
+// A cena inteira (3:2) no computador e um recorte em pé no celular, centrado no x de posCelular
+// do src/dados/lps.json (o engenheiro fica em lugar diferente em cada cena)
+const CENA_LP = { 'linha-de-vida': '04-servico-linha-de-vida', 'inspecao-nr-13': '03-servico-nr13', 'teste-de-estanqueidade': '05-servico-estanqueidade', pmoc: '07-servico-pmoc' }
+const lps = JSON.parse(readFileSync('src/dados/lps.json', 'utf8'))
+for (const lp of lps) {
+  const origem = `${IA}/${CENA_LP[lp.slug]}.png`
+  await variantes(lp.imagem, origem, [960, 1280, 1536])
+  const cx = parseFloat(lp.posCelular) / 100
+  const largura = 0.42
+  const x = Math.min(Math.max(cx - largura / 2, 0), 1 - largura)
+  await variantes(`${lp.imagem}-celular`, origem, [480, 645], { corte: [x, 0, largura, 1] })
+}
 
 // ---------------------------------------------------------------- marca
 await gravar(sharp('insumos/logo-horizontal-claro.png').resize({ width: 480 }).webp({ quality: 92, alphaQuality: 95 }), 'logo-claro-480.webp')

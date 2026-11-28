@@ -5,6 +5,11 @@
  *   node build.mjs --preview 01-hero        só aquela seção, em dist/preview/01-hero.html
  *   node build.mjs --publicar               página inteira do zero, sem os previews (antes de subir)
  *
+ * LPs de anúncio (2026-11-28, padrão da 047 UltraLeve): src/dados/lps.json + molde src/lp.html.
+ * Cada LP é o site inteiro com o topo (lp-hero), a seção do serviço (lp-detalhe), as perguntas e
+ * o CTA daquele serviço, e todo WhatsApp diz de qual página veio. Sai em dist/<slug>/index.html.
+ * CSS que começa com lp- só entra nas LPs.
+ *
  * Como funciona:
  * - src/index.html é o molde. <!-- @parcial NOME --> puxa src/partials/NOME.html.
  * - CSS: src/css/_*.css primeiro, depois o arquivo de cada seção (mesmo nome do parcial) e
@@ -39,6 +44,8 @@ const cfg = JSON.parse(readFileSync(P('site.config.json'), 'utf8'))
 const manifesto = existsSync(P('src/assets/img/manifesto.json')) ? JSON.parse(readFileSync(P('src/assets/img/manifesto.json'), 'utf8')) : {}
 const dados = (nome) => (existsSync(P('src/dados', `${nome}.json`)) ? JSON.parse(readFileSync(P('src/dados', `${nome}.json`), 'utf8')) : [])
 const avisos = []
+const LPS = dados('lps')
+let LP = null // LP sendo montada (null = home)
 const PRIMEIRO = '00-header'
 const ULTIMO = '12-rodape'
 
@@ -95,7 +102,7 @@ function arquivos(pasta, ext, so = null) {
   if (!existsSync(P(pasta))) return []
   const todos = readdirSync(P(pasta)).filter((f) => f.endsWith(ext))
   const base = todos.filter((f) => f.startsWith('_')).sort()
-  const resto = todos.filter((f) => !f.startsWith('_')).sort().filter((f) => !so || so.includes(f.replace(ext, '')) || f.startsWith('99-'))
+  const resto = todos.filter((f) => !f.startsWith('_') && (LP || !f.startsWith('lp-'))).sort().filter((f) => !so || so.includes(f.replace(ext, '')) || f.startsWith('99-'))
   return [...base, ...resto]
 }
 
@@ -230,6 +237,113 @@ const GERADORES = {
     dados('clientes')
       .map((c) => `<li class="cliente"><img src="/assets/clientes/${c.id}.webp" alt="${esc(c.nome)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"></li>`)
       .join('\n'),
+
+  // topo da LP: mesma pegada do hero da home, com a cena do serviço. No computador a foto fica
+  // só do lado direito e o texto no azul liso (as cenas têm o engenheiro em lugares diferentes);
+  // sem as anotações da home, que eram presas na foto dela (lp-hero.css)
+  'lp-hero': () => {
+    const h = LP.hero
+    const provas = h.provas
+      .map(([ic, forte, fraco], i) => `<li class="prova vidro anim-hero-texto" style="--atraso:${(0.85 + i * 0.1).toFixed(2)}s">
+      <i data-i="${ic}" data-w="light" class="prova__icone"></i>
+      <div><strong>${forte}</strong><span>${fraco}</span></div>
+    </li>`)
+      .join('\n    ')
+    return `<section class="hero hero--lp" id="inicio" aria-labelledby="hero-titulo" style="--pos:${LP.pos}">
+  <span class="hero__marco" aria-hidden="true"></span>
+  <div class="hero__midia">
+    <img class="hero__foto" data-img="${LP.imagem}" data-celular="${LP.imagem}-celular" data-preload sizes="(min-width: 75em) 60vw, 100vw" alt="${esc(LP.alt)}" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__conteudo caixa">
+    <span class="rotulo hero__rotulo anim-hero-texto" style="--atraso:.1s">${h.rotulo}</span>
+    <div class="hero__titulo-linha">
+      <h1 class="hero__titulo titulo anim-hero" id="hero-titulo" data-palavras>${h.h1}</h1>
+    </div>
+    <p class="hero__texto anim-hero-texto" style="--atraso:.55s">${h.texto}</p>
+    <div class="botoes hero__botoes anim-hero-texto" style="--atraso:.7s">
+      <a class="botao botao--branco" data-brilho href="{{wa:Olá! Vim pelo site da Ston Engenharia e gostaria de um orçamento.}}" target="_blank" rel="noopener"><span class="brilho" aria-hidden="true"><span class="brilho__volta"><span class="brilho__ponto"></span></span></span><span class="brilho-fio" aria-hidden="true"><span class="brilho__ponto"></span></span><i data-i="whatsapp-logo" data-w="regular"></i>Solicitar orçamento</a>
+      <a class="botao botao--vidro" href="#incluso">O que está incluso <i data-i="arrow-down" data-w="bold" class="i--seta"></i></a>
+    </div>
+  </div>
+  <ul class="provas caixa">
+    ${provas}
+  </ul>
+</section>`
+  },
+
+  // seção do serviço, logo depois do topo: o que está incluso (6 itens), quando a empresa precisa,
+  // normas e a nota de região (lp-detalhe.css)
+  'lp-detalhe': () => {
+    const d = LP.detalhe
+    const normas = d.normas.map((n) => `<li>${n}</li>`).join('')
+    const itens = d.inclusos
+      .map(([ic, t, p], i) => `<li class="lp-item" data-revela="grade" style="--i:${i % 3}">
+          <span class="lp-item__icone"><i data-i="${ic}" data-w="light"></i></span>
+          <h3>${t}</h3>
+          <p>${p}</p>
+        </li>`)
+      .join('\n        ')
+    const quando = d.quando.map((q) => `<li><i data-i="check-circle" data-w="light"></i><span>${q}</span></li>`).join('\n            ')
+    return `<section class="lp-det secao secao--branco secao--sobe" id="incluso" aria-labelledby="incluso-titulo">
+  <div class="caixa">
+    <div class="cabeca">
+      <div>
+        <span class="rotulo" data-revela>O que está incluso</span>
+        <h2 class="titulo" id="incluso-titulo" data-palavras data-revela="palavras">${d.h2}</h2>
+      </div>
+      <p class="cabeca__lado texto" data-revela style="--atraso:.15s">${d.texto}</p>
+    </div>
+    <ul class="lp-det__normas" aria-label="Normas e documentos" data-revela>${normas}</ul>
+    <div class="lp-det__grade">
+      <div class="lp-det__lado">
+        <figure class="lp-det__foto" data-revela="esquerda">
+          <img data-img="${LP.foto}" sizes="(min-width: 75em) 400px, (min-width: 48em) 40vw, 92vw" alt="${esc(LP.alt)}" loading="lazy" decoding="async">
+        </figure>
+        <div class="lp-det__quando escuro" data-revela>
+          <h3>Sua empresa precisa quando</h3>
+          <ul>
+            ${quando}
+          </ul>
+        </div>
+      </div>
+      <ul class="lp-det__itens">
+        ${itens}
+      </ul>
+    </div>
+    <div class="lp-det__rodape" data-revela>
+      <p class="lp-det__nota"><i data-i="${d.notaIcone || 'map-pin'}" data-w="light"></i><span>${d.nota}</span></p>
+      <a class="botao botao--azul" href="{{wa:Olá! Vim pelo site da Ston Engenharia e gostaria de um orçamento.}}" target="_blank" rel="noopener"><i data-i="whatsapp-logo" data-w="regular"></i>Pedir orçamento de ${LP.nome}</a>
+    </div>
+  </div>
+</section>`
+  },
+}
+
+// ---------------------------------------------------------------- LP: o que muda no site inteiro
+// Roda depois de juntar os parciais e antes de trocar os {{wa:...}}: perguntas, CTA, rótulo dos
+// serviços, sem a abertura e com o WhatsApp dizendo de qual página veio
+function adaptarLp(html) {
+  const faq = LP.faq
+    .map(([q, r], i) => `<details class="pergunta" data-revela="grade" style="--i:${i}"${i === 0 ? ' open' : ''}>
+        <summary class="pergunta__q">${q}<span class="pergunta__mais" aria-hidden="true"></span></summary>
+        <div class="pergunta__r"><p>${r}</p></div>
+      </details>`)
+    .join('\n      ')
+  const trocar = (re, novo, nome) => {
+    if (!re.test(html)) throw new Error(`LP ${LP.slug}: não achei ${nome} no molde`)
+    html = html.replace(re, novo)
+  }
+  trocar(/<div class="perguntas__lista">[\s\S]*<\/details>\s*<\/div>/, () => `<div class="perguntas__lista">\n      ${faq}\n    </div>`, 'a lista de perguntas')
+  trocar(/(id="cta-titulo"[^>]*>)[\s\S]*?(<\/h2>\s*<p class="texto"[^>]*>)[\s\S]*?(<\/p>)/, (_, a, b, c) => a + LP.cta.h2 + b + LP.cta.texto + c, 'o título e o texto do CTA')
+  trocar(/(<span class="rotulo" data-revela>)Serviços(<\/span>\s*<h2 class="titulo" id="servicos-titulo")/, (_, a, b) => `${a}Outros serviços${b}`, 'o rótulo dos serviços')
+  trocar(/\s*<!-- abertura[\s\S]*?-->\s*<div class="abertura"[\s\S]*?<img class="abertura__nome"[^>]*>\s*<\/div>\s*<\/div>/, '', 'a abertura')
+  trocar(/\{\{wa:Olá! Vim pelo site da Ston Engenharia e gostaria de um orçamento\.\}\}/g, `{{wa:Olá! Vim pela página de ${LP.nome} da Ston Engenharia e gostaria de um orçamento para *${LP.servico}*.}}`, 'o WhatsApp de orçamento')
+  // na LP o fundo do topo cobre a tela do celular e o Chrome não conta como LCP: o maior elemento
+  // vira o logo do topo, que então pede prioridade alta (Lighthouse, 2026-11-28)
+  html = html.replace('<img src="/assets/img/logo-claro-480.webp" alt="" width="480" height="121">', '<img src="/assets/img/logo-claro-480.webp" alt="" width="480" height="121" fetchpriority="high">')
+  html = html.replace(/Vim pelo site da Ston Engenharia/g, `Vim pela página de ${LP.nome} da Ston Engenharia`)
+  html = html.replace(/\{\{lp\.(\w+)\}\}/g, (_, k) => esc(LP[k] ?? ''))
+  return html
 }
 
 // ---------------------------------------------------------------- palavras e letras
@@ -303,13 +417,38 @@ function schema(html) {
     .get()
     .filter((q) => q.name && q.acceptedAnswer.text)
   const grafo = [negocio, { '@type': 'WebSite', '@id': `${base}/#site`, name: 'Ston Engenharia', inLanguage: 'pt-BR', publisher: { '@id': `${base}/#ston` }, ...(base ? { url: `${base}/` } : {}) }]
-  if (perguntas.length) grafo.push({ '@type': 'FAQPage', '@id': `${base}/#perguntas`, mainEntity: perguntas })
+  const aqui = LP ? `${base}/${LP.slug}/` : `${base}/`
+  if (perguntas.length) grafo.push({ '@type': 'FAQPage', '@id': `${aqui}#perguntas`, mainEntity: perguntas })
+  if (LP) {
+    const estados = ['Mato Grosso do Sul', 'Mato Grosso', 'Goiás', 'Paraná'].map((name) => ({ '@type': 'State', name }))
+    grafo.push(
+      {
+        '@type': 'Service',
+        '@id': `${aqui}#servico`,
+        name: LP.hero.rotulo,
+        serviceType: LP.servico,
+        description: LP.description,
+        provider: { '@id': `${base}/#ston` },
+        areaServed: LP.nacional ? [...estados, { '@type': 'Country', name: 'Brasil' }] : estados,
+        ...(base ? { url: aqui } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', ...(base ? { item: `${base}/` } : {}) },
+          { '@type': 'ListItem', position: 2, name: LP.hero.rotulo, ...(base ? { item: aqui } : {}) },
+        ],
+      },
+    )
+  }
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo })}</script>`
 }
 
 // ---------------------------------------------------------------- montagem
 function montar(parciais) {
-  let html = readFileSync(P('src/index.html'), 'utf8')
+  preloads.length = 0
+  usados.clear()
+  let html = readFileSync(P(LP ? 'src/lp.html' : 'src/index.html'), 'utf8')
   if (parciais) {
     const header = parciais.includes(PRIMEIRO) ? `<!-- @parcial ${PRIMEIRO} -->` : ''
     const rodape = parciais.includes(ULTIMO) ? `<!-- @parcial ${ULTIMO} -->` : ''
@@ -321,6 +460,7 @@ function montar(parciais) {
   }
   for (let n = 0; n < 4 && /<!--\s*@parcial\s/.test(html); n++) html = html.replace(/<!--\s*@parcial\s+([\w-]+)\s*-->/g, (_, nome) => lerParcial(nome))
   html = html.replace(/<!--\s*@gerar\s+([\w-]+)\s*-->/g, (_, nome) => (GERADORES[nome] ? GERADORES[nome]() : (avisos.push(`gerador ausente: ${nome}`), '')))
+  if (LP) html = adaptarLp(html)
   html = palavras(html)
   html = html.replace('<!-- @js -->', () => `<script>${minJs(juntar('src/js', '.js', parciais))}</script>`)
   html = html.replace('<!-- @css -->', () => `<style>${minCss(pxParaRem(juntar('src/css', '.css', parciais)))}</style>`)
@@ -336,7 +476,7 @@ function montar(parciais) {
   const base = (cfg.dominio || '').replace(/\/$/, '')
   html = html.replace(
     '<!-- @meta-dominio -->',
-    base ? `<link rel="canonical" href="${base}/">\n  <meta property="og:url" content="${base}/">\n  <meta property="og:image" content="${base}/assets/img/og.jpg">` : '<meta property="og:image" content="/assets/img/og.jpg">',
+    base ? `<link rel="canonical" href="${base}/${LP ? LP.slug + '/' : ''}">\n  <meta property="og:url" content="${base}/${LP ? LP.slug + '/' : ''}">\n  <meta property="og:image" content="${base}/assets/img/og.jpg">` : '<meta property="og:image" content="/assets/img/og.jpg">',
   )
   return html
 }
@@ -381,7 +521,19 @@ if (!argPreview) {
   gravar(path.join(DIST, 'index.html'), html)
   const base = (cfg.dominio || '').replace(/\/$/, '')
   gravar(path.join(DIST, 'robots.txt'), cfg.indexar ? `User-agent: *\nAllow: /\nDisallow: /preview/\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ''}` : 'User-agent: *\nDisallow: /\n')
-  if (base && cfg.indexar) gravar(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${base}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`)
+  for (const lp of LPS) {
+    LP = lp
+    const pag = montar(null)
+    verificar(pag, `lp ${lp.slug}`)
+    const textoWa = (pag.match(/wa\.me\/[^"]+/g) || []).map((u) => decodeURIComponent(u.split('text=')[1] || '')).join(' ')
+    if (/Vim pelo site/.test(textoWa)) avisos.push(`[lp ${lp.slug}] sobrou WhatsApp com "Vim pelo site"`)
+    gravar(path.join(DIST, lp.slug, 'index.html'), pag)
+    console.log(`ok dist/${lp.slug}/index.html ${kb(pag)} (${usados.size} ícones)`)
+  }
+  LP = null
+  const hoje = new Date().toISOString().slice(0, 10)
+  const urls = ['', ...LPS.map((l) => `${l.slug}/`)].map((u) => `  <url><loc>${base}/${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n')
+  if (base && cfg.indexar) gravar(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   if (!base) avisos.push('dominio vazio no site.config.json: sem canonical e og:image relativo')
   if (process.argv.includes('--publicar')) rmSync(path.join(DIST, 'preview'), { recursive: true, force: true })
   console.log(`ok dist/index.html ${kb(html)} (${usados.size} ícones no sprite)`)

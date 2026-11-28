@@ -1,0 +1,468 @@
+[
+  {
+    "slug": "linha-de-vida",
+    "nome": "linha de vida",
+    "servico": "linha de vida NR-35",
+    "title": "Linha de Vida NR-35: Projeto, Instalação e Laudo | Ston",
+    "description": "Projeto, memorial de cálculo, instalação e laudo de linha de vida NR-35 com ART. Projeto para todo o Brasil e instalação em MS, MT, GO e PR.",
+    "imagem": "lp-linha-de-vida",
+    "pos": "78% 30%",
+    "posCelular": "50% 100%",
+    "foto": "obra-linha-de-vida",
+    "alt": "Profissional da Ston com cinturão preso por talabarte à linha de vida numa cobertura metálica",
+    "nacional": true,
+    "hero": {
+      "rotulo": "Linha de vida NR-35",
+      "h1": "Linha de vida com projeto, <em>cálculo e ART.</em>",
+      "texto": "Projeto executivo, memorial de cálculo, instalação e laudo de linhas de vida horizontais e verticais, rígidas, flexíveis e provisórias, conforme a NR-35 e a NBR 16325.",
+      "provas": [
+        [
+          "blueprint",
+          "Projeto e memorial",
+          "para todo o Brasil"
+        ],
+        [
+          "seal-check",
+          "ART",
+          "em todo projeto e laudo"
+        ],
+        [
+          "hard-hat",
+          "Instalação",
+          "em MS, MT, GO e PR"
+        ],
+        [
+          "clipboard-text",
+          "Laudo periódico",
+          "da linha que já existe"
+        ]
+      ]
+    },
+    "detalhe": {
+      "h2": "Do cálculo à <em>linha instalada.</em>",
+      "texto": "A mesma equipe calcula, instala e assina. Sua empresa recebe a linha de vida pronta para uso e a documentação pronta para a fiscalização.",
+      "normas": [
+        "NR-35",
+        "NR-18",
+        "NBR 16325",
+        "ART"
+      ],
+      "inclusos": [
+        [
+          "ruler",
+          "Levantamento da estrutura",
+          "Visita técnica ou análise de plantas e fotos para definir o tipo de linha e as ancoragens."
+        ],
+        [
+          "blueprint",
+          "Projeto executivo",
+          "Posição das ancoragens, vãos, deflexão e número de usuários ao mesmo tempo."
+        ],
+        [
+          "calculator",
+          "Memorial de cálculo",
+          "Esforços na estrutura e nas ancoragens calculados e assinados por engenheiro."
+        ],
+        [
+          "wrench",
+          "Instalação",
+          "Execução pela equipe da Ston, com componentes certificados."
+        ],
+        [
+          "magnifying-glass",
+          "Inspeção e laudo",
+          "Inspeção da linha que já existe, com laudo para manter o uso liberado."
+        ],
+        [
+          "seal-check",
+          "ART e certificados",
+          "ART do projeto e da execução e certificados dos componentes."
+        ]
+      ],
+      "quando": [
+        "Há trabalho acima de 2 metros do piso com risco de queda",
+        "A cobertura, o telhado ou a plataforma recebe manutenção",
+        "A fiscalização ou a auditoria pediu projeto, memorial ou laudo",
+        "A linha existente não tem documentação",
+        "A obra precisa de linha de vida provisória"
+      ],
+      "nota": "Projeto e memorial de cálculo para todo o Brasil: você envia plantas, fotos e medidas e recebe o projeto assinado, sem visita.",
+      "notaIcone": "globe-hemisphere-west"
+    },
+    "faq": [
+      [
+        "Vocês fazem projeto de linha de vida para outros estados?",
+        "Sim. O projeto executivo e o memorial de cálculo são feitos a distância, para todo o Brasil, a partir de plantas, fotos e medidas da estrutura. A instalação e o laudo em campo são feitos em Mato Grosso do Sul, Mato Grosso, Goiás e Paraná."
+      ],
+      [
+        "Qual a diferença entre linha de vida rígida e flexível?",
+        "A flexível usa cabo de aço entre as ancoragens e é a mais comum em coberturas. A rígida usa trilho ou perfil metálico e deflete menos, o que ajuda quando a altura livre de queda é pequena. O projeto define qual atende o seu caso."
+      ],
+      [
+        "A linha de vida precisa de laudo?",
+        "Sim. A linha passa por inspeção periódica, e o laudo comprova que ela está apta para uso. Linha sem projeto, memorial ou laudo é um dos primeiros pontos cobrados numa fiscalização."
+      ],
+      [
+        "Vocês instalam linha de vida provisória em obra?",
+        "Sim. A linha provisória atende à NR-18 nas obras de construção e sai com projeto, memorial de cálculo e ART, como a definitiva."
+      ],
+      [
+        "O que preciso enviar para o orçamento?",
+        "Fotos e medidas da cobertura ou da estrutura, a planta se tiver e quantas pessoas vão usar a linha ao mesmo tempo. Com isso o engenheiro já indica o tipo de linha e o prazo."
+      ]
+    ],
+    "cta": {
+      "h2": "Sua linha de vida <em>com projeto e ART.</em>",
+      "texto": "Envie fotos e medidas da estrutura pelo WhatsApp. O engenheiro responde com o tipo de linha indicado, o escopo e o prazo."
+    }
+  },
+  {
+    "slug": "inspecao-nr-13",
+    "nome": "inspeção NR-13",
+    "servico": "inspeção NR-13",
+    "title": "Inspeção NR-13 de Caldeiras e Vasos de Pressão | Ston",
+    "description": "Inspeção NR-13 de caldeiras, vasos de pressão, compressores e tubulações, com laudo, ART, prontuário e calibração de válvulas. MS, MT, GO e PR.",
+    "imagem": "lp-inspecao-nr-13",
+    "pos": "0% 40%",
+    "posCelular": "30% 100%",
+    "foto": "obra-nr13",
+    "alt": "Engenheiro da Ston inspecionando vaso de pressão horizontal com manômetro e tablet",
+    "hero": {
+      "rotulo": "Inspeção NR-13",
+      "h1": "Inspeção NR-13 com laudo, <em>ART e prontuário.</em>",
+      "texto": "Caldeiras, vasos de pressão, compressores, tubulações e tanques inspecionados por engenheiro habilitado, com calibração das válvulas de segurança e a documentação que a fiscalização pede.",
+      "provas": [
+        [
+          "seal-check",
+          "Laudo e ART",
+          "em toda inspeção"
+        ],
+        [
+          "files",
+          "Prontuário",
+          "reconstituído quando falta"
+        ],
+        [
+          "gauge",
+          "Calibração",
+          "de válvulas e manômetros"
+        ],
+        [
+          "map-pin",
+          "Equipe em campo",
+          "em MS, MT, GO e PR"
+        ]
+      ]
+    },
+    "detalhe": {
+      "h2": "Tudo o que a <em>NR-13 exige.</em>",
+      "texto": "Inspeção, ensaios, calibração e documentação no mesmo contrato. Sua empresa recebe os equipamentos liberados e a pasta pronta para auditoria.",
+      "normas": [
+        "NR-13",
+        "Laudo",
+        "ART",
+        "Prontuário",
+        "INMETRO"
+      ],
+      "inclusos": [
+        [
+          "magnifying-glass",
+          "Inspeção de segurança",
+          "Inicial, periódica ou extraordinária, com exame externo e interno conforme a categoria do equipamento."
+        ],
+        [
+          "wave-sine",
+          "Medição de espessura",
+          "Ultrassom no costado e nos tampos para acompanhar a perda de espessura."
+        ],
+        [
+          "drop",
+          "Teste hidrostático",
+          "Quando exigido, com procedimento e registro do ensaio."
+        ],
+        [
+          "gauge",
+          "Calibração",
+          "Válvulas de segurança e manômetros com certificado rastreável ao INMETRO, lacre e identificação."
+        ],
+        [
+          "files",
+          "Prontuário e registro",
+          "Reconstituição do prontuário que falta e abertura do registro de segurança."
+        ],
+        [
+          "seal-check",
+          "Laudo e ART",
+          "Relatório assinado, com a data da próxima inspeção e as recomendações."
+        ]
+      ],
+      "quando": [
+        "Há caldeira, autoclave, compressor ou vaso de pressão em operação",
+        "O prazo da última inspeção venceu ou está para vencer",
+        "O equipamento é novo, foi reformado ou mudou de local",
+        "A fiscalização, a seguradora ou a auditoria pediu o laudo",
+        "O equipamento não tem prontuário ou placa de identificação"
+      ],
+      "nota": "Inspeção em campo em todo o Mato Grosso do Sul, Mato Grosso, Goiás e Paraná.",
+      "notaIcone": "map-pin"
+    },
+    "faq": [
+      [
+        "Quais equipamentos entram na NR-13?",
+        "Caldeiras, vasos de pressão (como o reservatório de ar do compressor), tubulações e tanques metálicos de armazenamento, conforme os critérios de pressão e volume da norma. Na dúvida, envie a foto da placa do equipamento e confirmamos."
+      ],
+      [
+        "De quanto em quanto tempo a inspeção é feita?",
+        "O prazo depende do tipo e da categoria do equipamento e de a empresa ter ou não serviço próprio de inspeção. O laudo traz a data da próxima inspeção de cada equipamento."
+      ],
+      [
+        "O compressor de ar precisa de laudo NR-13?",
+        "O reservatório de ar do compressor é um vaso de pressão e pode entrar na NR-13, conforme pressão e volume. A Ston confere o enquadramento pela placa e faz a inspeção com laudo e ART."
+      ],
+      [
+        "O equipamento não tem prontuário. E agora?",
+        "A Ston reconstitui o prontuário com os dados do equipamento, os ensaios e os cálculos necessários, para que ele siga operando com a documentação em dia."
+      ],
+      [
+        "Vocês atendem fora de Campo Grande?",
+        "Sim. A equipe faz inspeção em campo em todo o Mato Grosso do Sul, Mato Grosso, Goiás e Paraná."
+      ]
+    ],
+    "cta": {
+      "h2": "Equipamentos liberados <em>e documentação em dia.</em>",
+      "texto": "Envie pelo WhatsApp a lista de equipamentos ou a foto das placas. O engenheiro responde com o escopo, o valor e o prazo da inspeção."
+    }
+  },
+  {
+    "slug": "teste-de-estanqueidade",
+    "nome": "teste de estanqueidade",
+    "servico": "teste de estanqueidade de gás",
+    "title": "Teste de Estanqueidade de Gás com Laudo e ART | Ston",
+    "description": "Teste de estanqueidade em redes de GLP e gás natural, com laudo, croqui e ART para Corpo de Bombeiros, condomínio e seguradora. MS, MT, GO e PR.",
+    "imagem": "lp-teste-de-estanqueidade",
+    "pos": "62% 40%",
+    "posCelular": "62% 100%",
+    "foto": "obra-estanqueidade",
+    "alt": "Engenheiro da Ston fazendo teste de estanqueidade em tubulação de gás amarela com manômetro e medidor digital",
+    "hero": {
+      "rotulo": "Teste de estanqueidade de gás",
+      "h1": "Teste de estanqueidade <em>com laudo e ART.</em>",
+      "texto": "Redes e centrais de GLP e gás natural testadas conforme as normas técnicas, com laudo, croqui da instalação e ART para apresentar ao Corpo de Bombeiros, ao condomínio ou à seguradora.",
+      "provas": [
+        [
+          "seal-check",
+          "Laudo e ART",
+          "para a vistoria"
+        ],
+        [
+          "blueprint",
+          "Croqui",
+          "da rede testada"
+        ],
+        [
+          "flame",
+          "GLP e gás natural",
+          "comércio, condomínio e indústria"
+        ],
+        [
+          "map-pin",
+          "Equipe em campo",
+          "em MS, MT, GO e PR"
+        ]
+      ]
+    },
+    "detalhe": {
+      "h2": "Rede testada, <em>laudo na mão.</em>",
+      "texto": "O teste mostra se a tubulação perde gás antes que isso vire risco. O laudo comprova que a rede está estanque e libera a sua vistoria.",
+      "normas": [
+        "NBR 15526",
+        "NBR 13523",
+        "GLP",
+        "Gás natural",
+        "ART"
+      ],
+      "inclusos": [
+        [
+          "magnifying-glass",
+          "Inspeção visual da rede",
+          "Tubulação, conexões, registros, abrigos e ventilação conferidos ponto a ponto."
+        ],
+        [
+          "gauge",
+          "Ensaio de estanqueidade",
+          "Rede pressurizada e acompanhada com manômetro pelo tempo que a norma pede."
+        ],
+        [
+          "flame",
+          "Central de gás",
+          "Verificação da central, dos recipientes e dos afastamentos de segurança."
+        ],
+        [
+          "blueprint",
+          "Croqui da instalação",
+          "Desenho da rede testada, com trechos, pontos de consumo e registros."
+        ],
+        [
+          "clipboard-text",
+          "Laudo de estanqueidade",
+          "Resultado do ensaio e conclusão assinados por engenheiro."
+        ],
+        [
+          "seal-check",
+          "ART",
+          "Anotação de responsabilidade técnica que acompanha o laudo."
+        ]
+      ],
+      "quando": [
+        "Vistoria do Corpo de Bombeiros para o certificado da edificação",
+        "Instalação nova, reforma ou ampliação da rede de gás",
+        "Troca de GLP para gás natural ou mudança na central",
+        "Exigência do condomínio, da seguradora ou da distribuidora",
+        "Suspeita de vazamento na tubulação"
+      ],
+      "nota": "Teste em campo em todo o Mato Grosso do Sul, Mato Grosso, Goiás e Paraná.",
+      "notaIcone": "map-pin"
+    },
+    "faq": [
+      [
+        "O Corpo de Bombeiros pede laudo de estanqueidade?",
+        "Em edificações com instalação de gás, o laudo de estanqueidade com ART costuma ser pedido na vistoria. Ele comprova que a rede foi testada e está estanque."
+      ],
+      [
+        "Quanto tempo leva o teste?",
+        "Depende do tamanho da rede. Na maior parte das instalações, o teste é feito numa visita só. O prazo de entrega do laudo fica combinado na proposta."
+      ],
+      [
+        "Precisa desligar o gás durante o teste?",
+        "Sim. O trecho testado fica sem consumo durante o ensaio. O horário é combinado com a sua equipe para não parar a operação."
+      ],
+      [
+        "Vocês testam gás natural e GLP?",
+        "Sim. Redes de GLP e de gás natural, em comércios, condomínios, residências e indústrias."
+      ],
+      [
+        "Vocês atendem fora de Campo Grande?",
+        "Sim. A equipe faz o teste em campo em todo o Mato Grosso do Sul, Mato Grosso, Goiás e Paraná."
+      ]
+    ],
+    "cta": {
+      "h2": "Sua rede de gás <em>testada e documentada.</em>",
+      "texto": "Envie pelo WhatsApp o tipo de gás, o tipo de imóvel e, se tiver, a exigência da vistoria. O engenheiro responde com o valor e a data do teste."
+    }
+  },
+  {
+    "slug": "pmoc",
+    "nome": "PMOC",
+    "servico": "PMOC",
+    "title": "PMOC com ART e Análise da Qualidade do Ar | Ston",
+    "description": "Elaboração de PMOC com ART, laudo e análise da qualidade do ar, conforme a Lei 13.589/18. Para empresas e para quem faz a manutenção do ar-condicionado.",
+    "imagem": "lp-pmoc",
+    "pos": "0% 40%",
+    "posCelular": "18% 100%",
+    "foto": "obra-pmoc",
+    "alt": "Engenheiro da Ston conferindo condensadoras de ar-condicionado com prancheta na cobertura de um prédio",
+    "hero": {
+      "rotulo": "PMOC",
+      "h1": "PMOC assinado por <em>engenheiro, com ART.</em>",
+      "texto": "Elaboração do Plano de Manutenção, Operação e Controle dos sistemas de climatização, com ART, análise da qualidade do ar e acompanhamento técnico, conforme a Lei 13.589/18.",
+      "provas": [
+        [
+          "seal-check",
+          "ART",
+          "do responsável técnico"
+        ],
+        [
+          "wind",
+          "Qualidade do ar",
+          "análise com laudo"
+        ],
+        [
+          "handshake",
+          "Parceria",
+          "com empresas de climatização"
+        ],
+        [
+          "map-pin",
+          "Equipe em campo",
+          "em MS, MT, GO e PR"
+        ]
+      ]
+    },
+    "detalhe": {
+      "h2": "O plano, a ART e <em>a análise do ar.</em>",
+      "texto": "A Ston elabora e assina o PMOC. A manutenção segue com a equipe que você já tem ou com a empresa de climatização de sua confiança.",
+      "normas": [
+        "Lei 13.589/18",
+        "NBR 17037",
+        "Anvisa",
+        "ART"
+      ],
+      "inclusos": [
+        [
+          "clipboard-text",
+          "Levantamento dos aparelhos",
+          "Inventário dos equipamentos, capacidades e ambientes atendidos."
+        ],
+        [
+          "files",
+          "Elaboração do PMOC",
+          "Rotinas, periodicidade e responsáveis de cada atividade de manutenção."
+        ],
+        [
+          "seal-check",
+          "ART do responsável técnico",
+          "Engenheiro habilitado assina o plano e responde tecnicamente por ele."
+        ],
+        [
+          "wind",
+          "Análise da qualidade do ar",
+          "Coleta e análise do ar interior com laudo, conforme a Anvisa e a NBR 17037."
+        ],
+        [
+          "calendar-check",
+          "Acompanhamento",
+          "Conferência dos registros de manutenção e atualização do plano."
+        ],
+        [
+          "folder-open",
+          "Pasta para fiscalização",
+          "PMOC, ART e laudos organizados para a vigilância sanitária e auditorias."
+        ]
+      ],
+      "quando": [
+        "Imóvel de uso público ou coletivo com ar-condicionado: escritório, loja, clínica, escola, academia",
+        "Vistoria da vigilância sanitária ou exigência de auditoria",
+        "Contrato ou cliente que exige o PMOC com ART",
+        "Empresa de climatização que precisa de engenheiro para assinar o PMOC dos clientes"
+      ],
+      "nota": "Faz a manutenção de ar-condicionado? A Ston assina o PMOC e a ART dos seus clientes e a sua empresa segue com o serviço.",
+      "notaIcone": "handshake"
+    },
+    "faq": [
+      [
+        "Minha empresa é obrigada a ter PMOC?",
+        "A Lei 13.589/18 exige PMOC em edifícios de uso público e coletivo com sistemas de climatização. Na dúvida, envie os dados do imóvel e dos aparelhos e avaliamos o seu caso."
+      ],
+      [
+        "A Ston faz a manutenção dos aparelhos?",
+        "Não. A Ston elabora o plano, assina a ART, faz a análise da qualidade do ar e acompanha a execução. A manutenção fica com a sua equipe ou com a empresa de climatização que você já contrata."
+      ],
+      [
+        "Tenho uma empresa de ar-condicionado. Vocês assinam o PMOC dos meus clientes?",
+        "Sim. A Ston atua como responsável técnico do PMOC dos seus clientes, com ART, e a sua empresa segue com a manutenção. Fale com a gente para combinar a parceria."
+      ],
+      [
+        "Para que serve a análise da qualidade do ar?",
+        "Ela comprova, com os parâmetros da Anvisa, que a climatização não está prejudicando quem ocupa o ambiente. A periodicidade da análise fica definida no PMOC."
+      ],
+      [
+        "Vocês atendem fora de Campo Grande?",
+        "Sim. A equipe atende em todo o Mato Grosso do Sul, Mato Grosso, Goiás e Paraná."
+      ]
+    ],
+    "cta": {
+      "h2": "PMOC em dia, <em>assinado e documentado.</em>",
+      "texto": "Envie pelo WhatsApp o tipo de imóvel e a quantidade de aparelhos. O engenheiro responde com o escopo, o valor e o prazo do plano."
+    }
+  }
+]

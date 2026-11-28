@@ -2,9 +2,11 @@
 import puppeteer from 'puppeteer-core'
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
 const p = await b.newPage()
+const rotaArg = process.argv[2] || '/'
 for (const w of [320, 390, 768, 1024, 1280, 1440, 1920]) {
   await p.setViewport({ width: w, height: w < 600 ? 844 : 900, isMobile: w < 600, hasTouch: w < 600 })
-  await p.goto('http://localhost:3416/', { waitUntil: 'networkidle2' })
+  const rota = process.argv[2] || '/'
+  await p.goto((process.env.BASE || 'http://localhost:3416') + rota, { waitUntil: 'networkidle2' })
   const r = await p.evaluate(() => {
     const W = document.documentElement.clientWidth
     const fora = []

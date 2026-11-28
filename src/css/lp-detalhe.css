@@ -1,0 +1,58 @@
+/* ---------------------------------------------------------------- LP: o que está incluso
+   Branca, sobe por cima do topo. Cabeça como as outras seções, fileira de normas em pílula, e a
+   grade: à esquerda a foto do serviço com o cartão azul "Sua empresa precisa quando"; à direita
+   os 6 itens inclusos, 2 por linha. Embaixo, a nota de região e o botão do WhatsApp.          */
+/* duas seções brancas seguidas (incluso e clientes): o respiro entre elas cai pela metade */
+.lp-det { padding-bottom: 64px; }
+.lp-det + .clientes-secao { padding-top: 48px; }
+.lp-det__normas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.lp-det__normas li { padding: 8px 16px; border-radius: 99px; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; color: var(--azul); background: var(--gelo); box-shadow: inset 0 0 0 1px var(--linha-clara); }
+
+.lp-det__grade { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; margin-top: 40px; align-items: start; }
+.lp-det__lado { display: grid; gap: 16px; }
+.lp-det__foto { border-radius: var(--raio-card); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 30px 50px -36px rgb(0 0 46 / .6); }
+.lp-det__foto picture, .lp-det__foto img { width: 100%; height: 100%; object-fit: cover; }
+.lp-det__quando { padding: 28px; border-radius: var(--raio-card); background: radial-gradient(420px 300px at 90% 0%, rgb(40 40 140 / .55), rgb(40 40 140 / 0) 70%), var(--azul); }
+.lp-det__quando h3 { font-size: 18px; color: #fff; }
+.lp-det__quando ul { display: grid; gap: 12px; margin-top: 18px; }
+.lp-det__quando li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--texto-escuro); }
+.lp-det__quando .i { flex: none; margin-top: 1px; font-size: 21px; color: #fff; }
+
+.lp-det__itens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.lp-item { padding: 26px; border-radius: var(--raio-card); background: var(--gelo); box-shadow: inset 0 0 0 1px var(--linha-clara); transition: transform .6s var(--ease); }
+.lp-item:hover { transform: translateY(-3px); }
+.lp-item__icone { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; font-size: 25px; color: #fff; background: var(--azul); }
+.lp-item h3 { margin-top: 20px; font-size: 18px; color: var(--azul); }
+.lp-item p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
+
+.lp-det__rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--linha-clara); }
+.lp-det__nota { display: flex; gap: 12px; align-items: flex-start; max-width: 40em; font-size: 16px; line-height: 1.55; color: var(--tinta-2); }
+.lp-det__nota .i { flex: none; margin-top: 2px; font-size: 22px; color: var(--azul); }
+
+@media (max-width: 74.99em) {
+  .lp-det__grade { grid-template-columns: 1fr; }
+  .lp-det__lado { grid-template-columns: 1fr 1fr; }
+  .lp-det__foto { aspect-ratio: auto; height: 100%; }
+}
+/* celular: itens 2 por linha, compactos (memória celular-dois-em-dois) */
+@media (max-width: 47.99em) {
+  .lp-det { padding-bottom: 44PX; }
+  .lp-det + .clientes-secao { padding-top: 36PX; }
+  .lp-det__normas { gap: 6PX; margin-top: 24PX; }
+  .lp-det__normas li { padding: 6PX 12PX; font-size: 12PX; }
+  .lp-det__grade { margin-top: 28PX; gap: 12PX; }
+  .lp-det__lado { grid-template-columns: 1fr; gap: 12PX; }
+  .lp-det__foto { aspect-ratio: 16 / 10; height: auto; border-radius: 18PX; }
+  .lp-det__quando { padding: 20PX 18PX; border-radius: 18PX; }
+  .lp-det__quando h3 { font-size: 16.5PX; }
+  .lp-det__quando li { font-size: 14PX; gap: 10PX; }
+  .lp-det__quando .i { font-size: 19PX; }
+  .lp-det__itens { gap: 10PX; }
+  .lp-item { padding: 16PX 14PX 18PX; border-radius: 18PX; }
+  .lp-item__icone { width: 40PX; height: 40PX; font-size: 20PX; }
+  .lp-item h3 { margin-top: 14PX; font-size: 14.5PX; line-height: 1.25; }
+  .lp-item p { margin-top: 6PX; font-size: 12.5PX; line-height: 1.5; }
+  .lp-det__rodape { margin-top: 24PX; padding-top: 20PX; }
+  .lp-det__nota { font-size: 14.5PX; }
+  .lp-det__rodape .botao { width: 100%; }
+}
